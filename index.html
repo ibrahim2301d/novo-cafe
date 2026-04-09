@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novo cafe khi</title>
+    <meta name="description" content="Fresh Coffee, Real Moments. Experience the perfect blend of rich coffee and cozy ambiance in Clifton.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#2B1B17', /* Dark Coffee Brown */
+                        cream: '#F3E9DC',    /* Warm Beige */
+                        forest: '#2F5D50',   /* Soft Green */
+                        gold: '#C7A17A',     /* Accent Gold */
+                    },
+                    fontFamily: {
+                        playfair: ['"Playfair Display"', 'serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Animations & Touches -->
+    <style>
+        /* Glassmorphism */
+        .glass {
+            background: rgba(243, 233, 220, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(199, 161, 122, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(43, 27, 23, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(199, 161, 122, 0.1);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Testimonial Snap Slider */
+        .snap-x-mandatory {
+            scroll-snap-type: x mandatory;
+        }
+        .snap-center {
+            scroll-snap-align: center;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Menu Dots Leader */
+        .menu-leader {
+            flex-grow: 1;
+            border-bottom: 2px dotted rgba(199, 161, 122, 0.4);
+            margin: 0 15px;
+            position: relative;
+            top: -6px;
+        }
+
+    </style>
+</head>
+<body class="font-poppins bg-cream text-espresso antialiased overflow-x-hidden">
+
+    <!-- 1. NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo --> 
+            <a href="#" class="font-playfair text-2xl font-bold text-cream transition-colors duration-300 group">
+                 Novo  <i class="fa-solid fa-mug-hot text-gold group-hover:animate-bounce"></i>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8 text-cream text-sm uppercase tracking-wider font-medium">
+                <a href="#home" class="hover:text-gold transition-colors duration-300">Home</a>
+                <a href="#menu" class="hover:text-gold transition-colors duration-300">Menu</a>
+                <a href="#about" class="hover:text-gold transition-colors duration-300">About</a>
+                <a href="#gallery" class="hover:text-gold transition-colors duration-300">Gallery</a>
+                <a href="#contact" class="hover:text-gold transition-colors duration-300">Contact</a>
+            </div>
+
+            <!-- CTA Button -->
+            <a href="#menu" class="hidden md:inline-block bg-gold text-espresso px-6 py-2.5 rounded-full font-semibold hover:bg-white hover:shadow-[0_0_20px_rgba(199,161,122,0.6)] transition-all duration-300 transform hover:-translate-y-1">
+                Order Now
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-cream text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="absolute top-full left-0 w-full glass-dark flex-col items-center py-6 space-y-4 hidden md:hidden">
+            <a href="#home" class="text-cream hover:text-gold text-lg">Home</a>
+            <a href="#menu" class="text-cream hover:text-gold text-lg">Menu</a>
+            <a href="#about" class="text-cream hover:text-gold text-lg">About</a>
+            <a href="#gallery" class="text-cream hover:text-gold text-lg">Gallery</a>
+            <a href="#contact" class="text-cream hover:text-gold text-lg">Contact</a>
+            <a href="#menu" class="bg-gold text-espresso px-8 py-3 rounded-full font-semibold mt-4">Order Now</a>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80" alt="Cinematic Coffee Pouring" class="w-full h-full object-cover" loading="lazy">
+            <!-- Dark Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-espresso/90"></div>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="absolute top-1/4 left-10 w-24 h-24 bg-gold/15 rounded-full blur-2xl animate-float"></div>
+        <div class="absolute bottom-1/4 right-10 w-32 h-32 bg-cream/10 rounded-full blur-3xl animate-float-delayed"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto mt-16">
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold text-cream mb-6 leading-tight drop-shadow-lg reveal">
+                Fresh Coffee,<br><span class="text-gold italic">Real Moments</span>
+            </h1>
+            <p class="text-cream/90 text-lg md:text-xl font-light mb-10 max-w-2xl mx-auto reveal" style="transition-delay: 200ms;">
+                Experience the perfect blend of rich coffee and cozy ambiance in the heart of Clifton.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6 reveal" style="transition-delay: 400ms;">
+                <a href="#menu" class="bg-gold text-espresso px-8 py-4 rounded-full font-semibold hover:bg-cream hover:shadow-[0_0_30px_rgba(199,161,122,0.5)] transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto">
+                    View Menu
+                </a>
+                <a href="#contact" class="glass text-cream px-8 py-4 rounded-full font-semibold hover:bg-white/20 transition-all duration-300 w-full sm:w-auto border border-cream/30">
+                    Visit Us
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <a href="#highlights" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-cream/50 hover:text-gold transition-colors animate-bounce">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- 3. FEATURED HIGHLIGHTS -->
+    <section id="highlights" class="py-20 bg-cream relative z-20 -mt-6 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.1)]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-10px_rgba(43,27,23,0.1)] transition-all duration-500 transform hover:-translate-y-2 reveal">
+                    <div class="w-14 h-14 bg-cream text-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-espresso mb-3">Freshly Brewed</h3>
+                    <p class="text-espresso/70 text-sm">Sourced from the world's finest beans, roasted daily for the perfect cup.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-10px_rgba(43,27,23,0.1)] transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-cream text-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-cake-candles"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-espresso mb-3">Artisan Desserts</h3>
+                    <p class="text-espresso/70 text-sm">Handcrafted pastries and cakes baked fresh every morning.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-10px_rgba(43,27,23,0.1)] transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-cream text-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-espresso mb-3">Quality Ingredients</h3>
+                    <p class="text-espresso/70 text-sm">We believe in purity. Premium milk and rich, natural flavorings.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-10px_rgba(43,27,23,0.1)] transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-cream text-gold rounded-full flex items-center justify-center text-2xl mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold text-espresso mb-3">Cozy Ambience</h3>
+                    <p class="text-espresso/70 text-sm">A warm, inviting space designed for relaxation, work, or catching up.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT SECTION -->
+    <section id="about" class="py-24 bg-forest relative overflow-hidden">
+        <!-- Decorative texture/pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#F3E9DC 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center gap-16 relative z-10">
+            <!-- Image -->
+            <div class="w-full lg:w-1/2 relative reveal">
+                <div class="absolute inset-0 bg-gold rounded-2xl transform translate-x-4 translate-y-4"></div>
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=800&q=80" alt="Barista crafting coffee" class="relative rounded-2xl shadow-2xl object-cover h-[500px] w-full" loading="lazy">
+                <!-- Floating badge -->
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl flex items-center space-x-4">
+                    <div class="text-forest text-4xl"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <p class="font-playfair font-bold text-espresso text-xl">DHA Phase VIII </p>
+                        <p class="text-sm text-espresso/60">Your Local Spot</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text -->
+            <div class="w-full lg:w-1/2 text-cream reveal" style="transition-delay: 200ms;">
+                <h4 class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">Our Story</h4>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6 leading-tight">Brewing Real Moments<br>Every Single Day</h2>
+                <p class="text-cream/90 text-lg mb-6 font-light leading-relaxed">
+                     Novo Corner is a neighborhood café in DHA Phase VIII, serving freshly brewed coffee, handcrafted desserts, and providing a warm space to relax, work, or meet friends.
+                </p>
+                <p class="text-cream/80 text-lg mb-8 font-light leading-relaxed">
+                    We believe that a great cup of coffee has the power to bring people together. That’s why we source the best beans, roast them to perfection, and pour our hearts into every single cup.
+                </p>
+                <a href="#gallery" class="inline-flex items-center text-gold font-semibold group">
+                    <span>View Our Space</span>
+                    <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. MENU SECTION -->
+    <section id="menu" class="py-24 bg-espresso text-cream relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-gold font-semibold uppercase tracking-widest text-sm mb-3">Taste The Magic</h4>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold">Our Curated Menu</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Coffee Category -->
+                <div class="reveal">
+                    <h3 class="font-playfair text-3xl font-bold text-gold mb-8 flex items-center">
+                        <i class="fa-solid fa-mug-hot mr-4 text-xl"></i> Hot Coffee
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Espresso</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 450</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Rich, full-bodied shot of pure energy.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Cappuccino</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 650</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Equal parts espresso, steamed milk, and foam.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Latte</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 700</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Smooth espresso topped with velvety steamed milk.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Caramel Latte</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 780</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Classic latte beautifully balanced with rich caramel.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cold Drinks Category -->
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <h3 class="font-playfair text-3xl font-bold text-gold mb-8 flex items-center">
+                        <i class="fa-solid fa-glass-water mr-4 text-xl"></i> Cold Drinks
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Iced Latte</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 750</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Chilled espresso and milk poured over ice.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Cold Brew</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 680</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Slow-steeped for 24 hours for a smooth finish.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Mocha Frappe</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 820</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Blended chocolate, espresso, milk, and whipped cream.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts Category -->
+                <div class="reveal">
+                    <h3 class="font-playfair text-3xl font-bold text-gold mb-8 flex items-center">
+                        <i class="fa-solid fa-cake-candles mr-4 text-xl"></i> Artisan Desserts
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Chocolate Fudge Cake</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 550</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Decadent multi-layered dark chocolate fudge.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Cheesecake</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 600</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Classic creamy texture with a crumbly biscuit base.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Brownie</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 450</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Fudgy, warm, and baked to absolute perfection.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Snacks Category -->
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <h3 class="font-playfair text-3xl font-bold text-gold mb-8 flex items-center">
+                        <i class="fa-solid fa-bread-slice mr-4 text-xl"></i> Light Snacks
+                    </h3>
+                    <div class="space-y-6">
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Chicken Sandwich</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 850</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Grilled chicken, fresh greens, and house mayo.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Club Sandwich</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 950</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Classic triple-decker with chicken, egg, and cheese.</p>
+                        </div>
+                        <!-- Item -->
+                        <div class="group cursor-pointer">
+                            <div class="flex items-end justify-between mb-1">
+                                <h4 class="font-semibold text-lg group-hover:text-gold transition-colors">Fries</h4>
+                                <div class="menu-leader group-hover:border-gold transition-colors"></div>
+                                <span class="font-playfair font-bold text-xl text-gold">Rs 400</span>
+                            </div>
+                            <p class="text-cream/60 text-sm font-light">Crispy, golden, and lightly salted.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. GALLERY SECTION -->
+    <section id="gallery" class="py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <h4 class="text-forest font-semibold uppercase tracking-widest text-sm mb-3">Aesthetic Vibes</h4>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-espresso">Step Inside Novo</h2>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Gallery Item 1 -->
+                <div class="relative group overflow-hidden rounded-xl h-64 lg:col-span-2 reveal">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Cafe Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="relative group overflow-hidden rounded-xl h-64 reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="Coffee Cup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="relative group overflow-hidden rounded-xl h-64 reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=600&q=80" alt="Dessert" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="relative group overflow-hidden rounded-xl h-64 reveal">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" alt="Customers Vibe" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="relative group overflow-hidden rounded-xl h-64 lg:col-span-3 reveal" style="transition-delay: 100ms;">
+                    <img src="C:\Users\IBRAHIM\OneDrive\Desktop\novo\Breakfast ☕️.jfif" alt="Coffee beans and pour over" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. TESTIMONIALS -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 reveal">
+                <i class="fa-solid fa-quote-right text-gold text-4xl mb-4"></i>
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-espresso">What Karachi Says</h2>
+            </div>
+
+            <!-- Carousel/Slider Wrapper -->
+            <div class="flex overflow-x-auto snap-x-mandatory scrollbar-hide space-x-6 pb-10">
+                
+                <!-- Review 1 -->
+                <div class="flex-none w-[85%] md:w-[400px] snap-center bg-cream/30 p-8 rounded-2xl border border-gold/20 reveal">
+                    <div class="flex text-gold text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-espresso/80 font-playfair text-xl italic mb-6">Coffee bohat smooth thi, environment bhi cozy hai.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-espresso rounded-full flex items-center justify-center text-cream font-bold text-lg mr-4">A</div>
+                        <div>
+                            <h4 class="font-bold text-espresso">Ali</h4>
+                            <p class="text-sm text-espresso/60">Local Guide</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="flex-none w-[85%] md:w-[400px] snap-center bg-forest p-8 rounded-2xl border border-forest reveal" style="transition-delay: 100ms;">
+                    <div class="flex text-gold text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-cream font-playfair text-xl italic mb-6">Best place for evening hangout.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold rounded-full flex items-center justify-center text-espresso font-bold text-lg mr-4">S</div>
+                        <div>
+                            <h4 class="font-bold text-cream">Sana</h4>
+                            <p class="text-sm text-cream/60">Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="flex-none w-[85%] md:w-[400px] snap-center bg-cream/30 p-8 rounded-2xl border border-gold/20 reveal" style="transition-delay: 200ms;">
+                    <div class="flex text-gold text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p class="text-espresso/80 font-playfair text-xl italic mb-6">Prices reasonable aur taste top notch.</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-espresso rounded-full flex items-center justify-center text-cream font-bold text-lg mr-4">H</div>
+                        <div>
+                            <h4 class="font-bold text-espresso">Hamza</h4>
+                            <p class="text-sm text-espresso/60">Freelancer</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Slider hint for mobile -->
+            <div class="text-center text-espresso/40 text-sm md:hidden mt-2">
+                <i class="fa-solid fa-arrow-left-long mr-2"></i> Swipe to read more <i class="fa-solid fa-arrow-right-long ml-2"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="bg-espresso rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row reveal">
+                
+                <!-- Contact Info & Map -->
+                <div class="w-full lg:w-1/2 p-10 lg:p-16 text-cream relative">
+                    <h2 class="font-playfair text-3xl font-bold mb-8">Visit Us</h2>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 text-gold text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Location</h4>
+                                <p class="text-cream/70 font-light">176-C Lane No.3, D.H.A. Phase 8 Zulfiqar & Al Murtaza Commercial Area<br>Defence Housing Authority, Karachi, 75500, Pakistan</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-phone mt-1 text-gold text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Phone</h4>
+                                <p class="text-cream/70 font-light">03700297626</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-brands fa-whatsapp mt-1 text-gold text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">WhatsApp</h4>
+                                <a href="https://wa.me/+923700297626" class="text-cream/70 font-light hover:text-gold transition-colors">+92 370 0297626</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-envelope mt-1 text-gold text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Email</h4>
+                                <p class="text-cream/70 font-light">novo@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-clock mt-1 text-gold text-xl w-8"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Hours</h4>
+                                <p class="text-cream/70 font-light"> Thursday, 4 PM–1 AM </p>
+                                 <p class="text-cream/70 font-light"> Friday, 4 PM–1 AM </p>
+                                <p class="text-cream/70 font-light"> Saturday, 4 PM–1 AM </p>
+                                <p class="text-cream/70 font-light"> Sunday, 4 PM–1 AM </p>
+                                <p class="text-cream/70 font-light"> Monday, 4 PM–1 AM </p>
+                                <p class="text-cream/70 font-light"> Tuesday, 4 PM–1 AM </p>
+                                <p class="text-cream/70 font-light"> Wednesday, 4 PM–1 AM </p>
+                                
+
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Embed -->
+                      <div class="w-full h-48 bg-gray-800 rounded-xl overflow-hidden relative group"> 
+                        <iframe src="https://www.google.com/maps?q=24.8138,67.0306&output=embed" width="100%" height="100%" style="border:0; filter: grayscale(80%) invert(90%) contrast(1.2);" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div> 
+
+                <!-- Contact Form -->
+                <div class="w-full lg:w-1/2 bg-white p-10 lg:p-16">
+                    <h2 class="font-playfair text-3xl font-bold text-espresso mb-2">Get in Touch</h2>
+                    <p class="text-espresso/60 mb-8 font-light">Have a question or want to reserve a table? Drop us a message.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Message Sent! We will get back to you soon.');" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-espresso/80 mb-2">Your Name</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50 transition-colors" placeholder="Ali Raza">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-espresso/80 mb-2">Email Address</label>
+                            <input type="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50 transition-colors" placeholder="ali@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-espresso/80 mb-2">Message</label>
+                            <textarea rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold bg-gray-50 transition-colors" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gold text-espresso py-4 rounded-lg font-bold text-lg hover:bg-espresso hover:text-gold transition-colors duration-300 shadow-lg">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-espresso border-t border-white/10 text-cream pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand -->
+                <div>
+                    <a href="#" class="font-playfair text-3xl font-bold text-cream mb-4 block">
+                        Novo  <i class="fa-solid fa-mug-hot text-gold"></i>
+                    </a>
+                    <p class="text-cream/60 font-light mt-4 max-w-sm">
+                        Fresh Coffee, Real Moments. A neighborhood café blending premium quality with local warmth right here in Karachi.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:mx-auto">
+                    <h4 class="font-bold text-lg mb-6 text-gold">Quick Links</h4>
+                    <ul class="space-y-3 font-light text-cream/80">
+                        <li><a href="#home" class="hover:text-gold transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-gold transition-colors">Menu</a></li>
+                        <li><a href="#about" class="hover:text-gold transition-colors">About Us</a></li>
+                        <li><a href="#gallery" class="hover:text-gold transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials -->
+                <div class="md:ml-auto">
+                    <h4 class="font-bold text-lg mb-6 text-gold">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/novocoffeekhi/" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-espresso transition-all duration-300 border border-white/10">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/923700297626" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-gold hover:text-espresso transition-all duration-300 border border-white/10">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-cream/50">
+                <p>&copy; 2026 Novo Corner. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-cream">Privacy Policy</a>
+                    <a href="#" class="hover:text-cream">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-dark');
+                    navbar.classList.remove('py-5');
+                    navbar.classList.add('py-3');
+                } else {
+                    navbar.classList.remove('glass-dark');
+                    navbar.classList.add('py-5');
+                    navbar.classList.remove('py-3');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = mobileMenuBtn.querySelector('i');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+                
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }
+            });
+
+            // Close mobile menu on link click
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            // Scroll Reveal Animation (Intersection Observer)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
